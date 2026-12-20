@@ -1,0 +1,51 @@
+@font-face { font-family: Plex; font-weight: 400; src: url(fonts/arabic-400.woff2); unicode-range: U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC; }
+@font-face { font-family: Plex; font-weight: 500; src: url(fonts/arabic-500.woff2); unicode-range: U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC; }
+@font-face { font-family: Plex; font-weight: 700; src: url(fonts/arabic-700.woff2); unicode-range: U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC; }
+@font-face { font-family: Plex; font-weight: 400; src: url(fonts/latin-400.woff2); unicode-range: U+0000-00FF,U+2000-206F; }
+@font-face { font-family: Plex; font-weight: 500; src: url(fonts/latin-500.woff2); unicode-range: U+0000-00FF,U+2000-206F; }
+@font-face { font-family: Plex; font-weight: 700; src: url(fonts/latin-700.woff2); unicode-range: U+0000-00FF,U+2000-206F; }
+
+* { box-sizing: border-box; font-family: Plex, sans-serif; }
+html, body { margin: 0; height: 100%; overflow: hidden; user-select: none;
+  background: radial-gradient(circle at 50% 42%, #fff 0, #f3f4f4 45%, #dfe2e2 100%); }
+#stage, #stage > * { position: absolute !important; inset: 0; }
+#stage canvas { cursor: grab; touch-action: none; }
+#stage canvas.drag { cursor: grabbing; }
+#hint { position: fixed; bottom: 12px; width: 100%; text-align: center; font-size: 13px; color: #5f6967;
+  direction: rtl; pointer-events: none; }
+
+#screen { width: 520px; height: 1010px; background: #fff; overflow: hidden; color: #1f3a33; line-height: 1.6;
+  backface-visibility: hidden; }
+.status { display: flex; justify-content: space-between; font-size: 21px; color: #666; padding: 5px 22px; background: #f0f1f1; }
+.view { padding: 30px 30px 0; }
+h3 { margin: 0 0 20px; font-size: 38px; text-align: center; }
+label { display: block; font-size: 24px; color: #666; margin-bottom: 6px; }
+.line { display: flex; gap: 12px; }
+input { width: 100%; min-width: 0; height: 76px; padding: 0 20px; font-size: 29px; color: #1f3a33; background: #fff;
+  border: 2px solid #c4caca; border-radius: 14px; outline: none; user-select: text; }
+input:focus { border-color: #14a06a; box-shadow: 0 0 0 4px #14a06a26; }
+input::placeholder { color: #767d7b; }
+button { border: 0; cursor: pointer; font-weight: 700; }
+button:focus-visible { outline: 4px solid #0c5c3e; outline-offset: 3px; }
+#add { flex: 0 0 76px; border-radius: 14px; background: #e1f4ec; color: #0c6b47; font-size: 38px; }
+#add:hover { background: #cdebdf; }
+#chips { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 9px; margin: 16px 0; height: 160px; overflow: auto; }
+.chip { display: flex; align-items: center; background: #eef0f0; border-radius: 99px; padding: 0 20px 0 6px; height: 48px; font-size: 24px; }
+.chip button { background: none; color: #6d7573; font-size: 28px; width: 40px; height: 48px; padding: 0; }
+.chip button:hover { color: #c62828; }
+.amount { text-align: center; font-size: 74px; font-weight: 700; line-height: 1.5; height: 111px; white-space: nowrap; }
+.amount small { font-size: 30px; color: #666; font-weight: 500; }
+#total { text-align: center; }
+#msg { color: #c62828; font-size: 24px; text-align: center; min-height: 56px; padding-top: 8px; }
+#go { width: 100%; height: 88px; border-radius: 16px; background: #0f8a5b; color: #fff; font-size: 34px; }
+#go:hover { background: #0c7a50; }
+#go:active { transform: scale(.98); }
+#overlay { position: absolute; inset: 44px 0 0; background: #fff; display: none; flex-direction: column;
+  align-items: center; justify-content: center; gap: 30px; }
+#spinner { width: 110px; height: 110px; border: 10px solid #e1f4ec; border-top-color: #14a06a; border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+#check { width: 140px; height: 140px; border-radius: 50%; background: #14a06a; color: #fff; font-size: 78px; display: none;
+  align-items: center; justify-content: center; }
+#ovtext { font-weight: 700; font-size: 32px; }
+.glare { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(112deg, #ffffff00 58%, #cfdad63d 58.2%, #cfdad614 80%); }

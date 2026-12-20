@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head><meta charset="utf-8"><title>Trip Pay</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="stage"></div>
+<div id="hint">اسحب لتدوير الجهاز · دبل كلك للرجوع</div>
+<div id="screen" dir="rtl">
+  <div class="status"><span>قسّام الطلعة</span><span id="clock"></span></div>
+  <div class="view">
+    <h3>قسّم الحساب</h3>
+    <label for="name">الأسماء (<span id="count">0</span>)</label>
+    <div class="line">
+      <input id="name" placeholder="اكتب الاسم" maxlength="24" autocomplete="off">
+      <button id="add" aria-label="إضافة">+</button>
+    </div>
+    <div id="chips"></div>
+    <label for="total">المبلغ الإجمالي</label>
+    <div class="amount"><span id="show">0.00</span> <small>ر.س</small></div>
+    <input id="total" placeholder="أدخل المبلغ" inputmode="decimal" maxlength="10" autocomplete="off">
+    <div id="msg" role="alert"></div>
+    <button id="go">اطبع الفاتورة</button>
+  </div>
+  <div id="overlay">
+    <div id="spinner"></div><div id="check">✓</div><div id="ovtext"></div>
+  </div>
+  <div class="glare"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
